@@ -22,10 +22,10 @@ report() {
     free -m
     echo
     echo "--- Disk usage ---"
-    df -h -x tmpfs -x devtmpfs -x fuse.rclone 2>/dev/null
+    df -h -x tmpfs -x devtmpfs -x efivarfs -x fuse.rclone 2>/dev/null
     echo
     # Loop over df output and flag busy filesystems (awk strips the % sign).
-    df -P -x tmpfs -x devtmpfs -x fuse.rclone 2>/dev/null | awk 'NR>1 {gsub("%","",$5); print $5, $6}' |
+    df -P -x tmpfs -x devtmpfs -x efivarfs -x fuse.rclone 2>/dev/null | awk 'NR>1 {gsub("%","",$5); print $5, $6}' |
     while read -r used mount; do
         if (( used >= DISK_WARN )); then
             echo "WARNING: $mount is ${used}% full"

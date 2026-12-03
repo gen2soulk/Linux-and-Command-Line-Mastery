@@ -2,9 +2,10 @@
 """render_screenshots.py - turn artifacts/sessions/*.txt transcripts into terminal-style PNGs.
 
 Usage (from the repo root):  python3 scripts/render_screenshots.py artifacts/sessions screenshots
-Needs Pillow (pip install pillow) and the DejaVu Sans Mono font.
+Needs Pillow and DejaVu Sans Mono:  sudo apt install python3-pil fonts-dejavu-core
 """
-import sys, os, re
+import sys, os, re, socket
+HOST = socket.gethostname()   # prompt shows the machine the transcripts came from
 from PIL import Image, ImageDraw, ImageFont
 src_dir, out_dir = sys.argv[1], sys.argv[2]
 os.makedirs(out_dir, exist_ok=True)
@@ -43,7 +44,7 @@ def draw(lines, title, path):
     for ln in lines:
         x = PAD
         if ln.startswith("lab$ "):
-            P1, P2 = "root@linux-lab", ":/tmp/cli-lab# "
+            P1, P2 = f"root@{HOST}", ":/tmp/cli-lab# "
             d.text((x,y),P1,font=FB,fill=GREEN); x+=FB.getlength(P1)
             d.text((x,y),P2,font=FB,fill=BLUE); x+=FB.getlength(P2)
             cmd = ln[5:]; m = re.search(r"\s{2,}#", cmd)

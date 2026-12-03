@@ -68,7 +68,7 @@ section 03-system-monitoring
 {
 run "uptime"
 run "free -m"
-run "df -hT -x tmpfs -x devtmpfs -x fuse.rclone   # -T shows type, -x hides virtual/network mounts"
+run "df -hT -x tmpfs -x devtmpfs -x efivarfs -x fuse.rclone   # -T shows type, -x hides virtual/network mounts"
 run "ps aux | head -n 6 | cut -c1-110   # cut trims long command lines"
 run "ps -eo pid,user,%cpu,%mem,comm --sort=-%mem | head -n 6   # custom columns, sorted by memory"
 run "top -b -n 1 | head -n 12   # -b = batch mode so top prints once and exits"
@@ -91,17 +91,22 @@ run "chmod 755 /tmp/cli-lab && sudo -u learner whoami"
 } | tee -a "$CURRENT"
 
 # ---------------------------------------------------------------- 4. Networking
+# hex2dec: portable hex -> decimal for awk (gawk does not convert "0x.." strings, mawk does)
+HEXFN='function h(x,  i,n){n=0; for(i=1;i<=length(x);i++) n=n*16+index("0123456789ABCDEF",toupper(substr(x,i,1)))-1; return n}'
 section 04-networking
 {
-run "command -v ip ss netstat ping || echo 'ip/ss/netstat/ping not installed in this minimal image'"
+run "for t in ip ss ping netstat; do printf '%-8s %s\n' \$t \"\$(command -v \$t || echo 'not installed')\"; done"
 run "hostname && hostname -I"
-run "awk '{printf \"%-6s %-10s %-10s %s\\n\", \$1, \$2, \$3, \$4}' /proc/net/route   # routing table (what 'ip route' reads)"
-run "awk 'NR>1 {printf \"%s gateway: %d.%d.%d.%d\\n\", \$1, \"0x\" substr(\$3,7,2), \"0x\" substr(\$3,5,2), \"0x\" substr(\$3,3,2), \"0x\" substr(\$3,1,2); exit}' /proc/net/route"
-run "cat /etc/resolv.conf | grep -v '^#'"
-run "getent hosts localhost"
-run "awk 'NR>1 && \$4==\"0A\" {split(\$2,a,\":\"); printf \"LISTEN tcp port %d\\n\", \"0x\" a[2]}' /proc/net/tcp | sort -u   # what 'ss -tln' shows"
-run "curl -sS -o /dev/null -w 'HTTP %{http_code} in %{time_total}s\\n' https://api.github.com   # app-level connectivity test (ping substitute)"
-run "curl -sS -o /dev/null https://pypi.org; echo \"exit code: \$?\"   # exit 6 = DNS failure: host blocked by the sandbox"
+run "ip -br addr 2>/dev/null || echo 'ip not available'   # brief view of interfaces and IPs"
+run "ip route 2>/dev/null || echo 'ip not available'      # routing table and default gateway"
+run "awk '$HEXFN NR>1 && \$2==\"00000000\" {g=\$3; printf \"%s default gateway: %d.%d.%d.%d\\n\", \$1, h(substr(g,7,2)), h(substr(g,5,2)), h(substr(g,3,2)), h(substr(g,1,2)); exit}' /proc/net/route   # same answer, decoded from /proc"
+run "grep -v '^#' /etc/resolv.conf | grep -v '^\$'"
+run "getent hosts localhost github.com"
+run "ss -tln 2>/dev/null || echo 'ss not available'   # listening TCP sockets"
+run "awk '$HEXFN NR>1 && \$4==\"0A\" {split(\$2,a,\":\"); print \"LISTEN tcp port\", h(a[2])}' /proc/net/tcp | sort -u   # same, from /proc/net/tcp"
+run "timeout 8 ping -c 3 -W 2 8.8.8.8; echo \"ping exit code: \$?\"   # 0 = replies, 1 = no replies, 124 = timed out"
+run "curl -sS -o /dev/null -w 'HTTP %{http_code} in %{time_total}s\\n' https://api.github.com   # application-level (HTTPS) test"
+run "curl -sS -o /dev/null https://no-such-host.invalid; echo \"curl exit code: \$?\"   # 6 = DNS failure (7 refused, 28 timeout)"
 } | tee -a "$CURRENT"
 
 # ---------------------------------------------------------------- 5. Pipes & redirection
