@@ -22,25 +22,25 @@ lab$ cd ~ && pwd && cd - >/dev/null && pwd      # ~ is home, - is the previous d
 /tmp/cli-lab
 
 lab$ ls /etc | head -n 8 && echo ... && ls /etc | wc -l
-ImageMagick-6
-LatexMk
+ModemManager
 PackageKit
 X11
 adduser.conf
 alternatives
+apparmor
 apparmor.d
-apt
+apport
 ...
-166
+199
 
 lab$ ls -lh /var/log | head -n 6
-total 20K
-lrwxrwxrwx 1 root  root              39 Nov 20 10:56 README -> ../../usr/share/doc/systemd/README.logs
-drwxr-xr-x 2 root  root            4.0K Nov  2 12:55 apt
--rw-rw---- 1 root  utmp               0 Nov 20 10:56 btmp
--rw-r--r-- 1 root  root               0 Nov 20 10:56 faillog
-drwxr-sr-x 2 root  systemd-journal 4.0K Nov 20 10:56 journal
+total 7.5M
+lrwxrwxrwx  1 root      root              39 Sep  4 04:13 README -> ../../usr/share/doc/systemd/README.logs
+-rw-r--r--  1 root      root             174 Dec  3 06:33 alternatives.log
+-rw-r--r--  1 root      root            7.4K Nov 25 10:04 alternatives.log.1
+-rw-r--r--  1 root      root            2.0K Oct 21 15:30 alternatives.log.2.gz
+-rw-r-----  1 root      adm                0 Oct  9 14:19 apport.log
 
 lab$ ls -ld /tmp   # note the 't' sticky bit: anyone can write, only owners can delete
-drwxrwxrwt 5 root root 4096 Dec  3 13:45 /tmp
+drwxrwxrwt 13 root root 280 Dec  3 14:03 /tmp
 
