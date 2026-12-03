@@ -1,0 +1,25 @@
+===== System report: vm — 2026-12-03 13:45 =====
+
+--- Uptime & load ---
+ 13:45:02 up 2 min,  0 user,  load average: 0.00, 0.00, 0.00
+
+--- Memory (MB) ---
+               total        used        free      shared  buff/cache   available
+Mem:            8023         386        7587          13         263        7637
+Swap:              0           0           0
+
+--- Disk usage ---
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda        252G   13G   31G  29% /
+/dev/vdc        436M  399M   29M  94% /opt/claude-code
+/dev/vdd         49M   32M   16M  68% /opt/env-runner
+
+WARNING: /opt/claude-code is 94% full
+
+--- Top 5 processes by memory ---
+  PID USER     %CPU %MEM COMMAND
+  224 root      2.3  2.5 claude
+  109 root      0.0  0.4 environment-man
+   97 root      0.0  0.3 rclone-filestor
+    1 root      0.1  0.0 process_api
+ 1638 root      0.0  0.0 ps

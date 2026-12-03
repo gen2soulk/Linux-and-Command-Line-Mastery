@@ -1,0 +1,49 @@
+lab$ head -n 3 access.log && wc -l access.log
+192.168.1.20 - - [03/Dec/2026:10:00:00 +0000] "GET /login HTTP/1.1" 301 595
+10.0.0.5 - - [03/Dec/2026:10:00:01 +0000] "GET /static/app.js HTTP/1.1" 200 3195
+10.0.0.5 - - [03/Dec/2026:10:00:02 +0000] "GET / HTTP/1.1" 403 1958
+200 access.log
+
+lab$ echo 'first line' > out.txt && echo 'second line' >> out.txt && cat out.txt   # > overwrites, >> appends
+first line
+second line
+
+lab$ ls /does-not-exist 2> errors.txt; echo "exit code: $?"; cat errors.txt
+exit code: 2
+ls: cannot access '/does-not-exist': No such file or directory
+
+lab$ ls /etc/hostname /nope > ok.txt 2> err.txt; echo '--ok--'; cat ok.txt; echo '--err--'; cat err.txt
+--ok--
+/etc/hostname
+--err--
+ls: cannot access '/nope': No such file or directory
+
+lab$ ls /etc/hostname /nope > all.txt 2>&1; cat all.txt   # 2>&1 merges errors into stdout
+ls: cannot access '/nope': No such file or directory
+/etc/hostname
+
+lab$ grep ' 404 ' access.log | wc -l
+19
+
+lab$ awk '{print $1}' access.log | sort | uniq -c | sort -rn | head -n 3   # top client IPs
+     74 10.0.0.5
+     37 203.0.113.9
+     30 192.168.1.20
+
+lab$ awk '{print $9}' access.log | sort | uniq -c | sort -rn             # requests per status
+    139 200
+     19 404
+     15 403
+     14 500
+     13 301
+
+lab$ ps aux | awk 'NR>1 {sum+=$6} END {printf "total RSS: %.1f MB\n", sum/1024}'
+total RSS: 303.9 MB
+
+lab$ cat /etc/passwd | cut -d: -f1,7 | grep bash | sort
+claude:/bin/bash
+learner:/bin/bash
+postgres:/bin/bash
+root:/bin/bash
+ubuntu:/bin/bash
+

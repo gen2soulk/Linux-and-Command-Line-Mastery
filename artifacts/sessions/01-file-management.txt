@@ -1,0 +1,82 @@
+lab$ touch notes.txt report.txt todo.txt && ls -l
+total 0
+-rw-r--r-- 1 root root 0 Dec  3 13:45 notes.txt
+-rw-r--r-- 1 root root 0 Dec  3 13:45 report.txt
+-rw-r--r-- 1 root root 0 Dec  3 13:45 todo.txt
+
+lab$ echo 'Linux is the universal interface for cloud systems.' > notes.txt && cat notes.txt
+Linux is the universal interface for cloud systems.
+
+lab$ cp notes.txt notes_backup.txt && ls
+notes.txt
+notes_backup.txt
+report.txt
+todo.txt
+
+lab$ mv todo.txt tasks.txt && ls
+notes.txt
+notes_backup.txt
+report.txt
+tasks.txt
+
+lab$ mkdir old && mv report.txt old/ && ls -R
+.:
+notes.txt
+notes_backup.txt
+old
+tasks.txt
+
+./old:
+report.txt
+
+lab$ rm notes_backup.txt && ls
+notes.txt
+old
+tasks.txt
+
+lab$ echo y | rm -i tasks.txt; echo; ls   # rm -i asks before deleting (answered y)
+rm: remove regular empty file 'tasks.txt'? 
+notes.txt
+old
+
+lab$ rm -r old && ls
+notes.txt
+
+lab$ seq -f 'line %g of the sample file' 1 50 > sample.txt && head -n 3 sample.txt && tail -n 2 sample.txt
+line 1 of the sample file
+line 2 of the sample file
+line 3 of the sample file
+line 49 of the sample file
+line 50 of the sample file
+
+lab$ less -FX sample.txt | head -n 5   # less is interactive; -F/-X let it print and exit here
+line 1 of the sample file
+line 2 of the sample file
+line 3 of the sample file
+line 4 of the sample file
+line 5 of the sample file
+
+lab$ find /etc -maxdepth 1 -name '*.conf' -type f | sort | head -n 5
+/etc/adduser.conf
+/etc/ca-certificates.conf
+/etc/debconf.conf
+/etc/deluser.conf
+/etc/e2scrub.conf
+
+lab$ grep -nw 'line 4' sample.txt   # -w: whole word, so 'line 40' does not match
+4:line 4 of the sample file
+
+lab$ grep -c 'sample' sample.txt   # -c counts matching lines
+50
+
+lab$ grep -ri 'ubuntu' /etc/os-release
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+ID=ubuntu
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+

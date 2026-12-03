@@ -1,0 +1,50 @@
+lab$ uptime
+ 13:45:01 up 2 min,  0 user,  load average: 0.00, 0.00, 0.00
+
+lab$ free -m
+               total        used        free      shared  buff/cache   available
+Mem:            8023         384        7589          13         263        7639
+Swap:              0           0           0
+
+lab$ df -hT -x tmpfs -x devtmpfs -x fuse.rclone   # -T shows type, -x hides virtual/network mounts
+Filesystem     Type  Size  Used Avail Use% Mounted on
+/dev/vda       ext4  252G   13G   31G  29% /
+/dev/vdc       ext4  436M  399M   29M  94% /opt/claude-code
+/dev/vdd       ext4   49M   32M   16M  68% /opt/env-runner
+
+lab$ ps aux | head -n 6 | cut -c1-110   # cut trims long command lines
+USER       PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root         1  0.1  0.0  42100  6276 ?        SLl  13:42   0:00 /process_api --firecracker-init --addr 0.0.0.
+root         2  0.0  0.0      0     0 ?        S    13:42   0:00 [kthreadd]
+root         3  0.0  0.0      0     0 ?        S    13:42   0:00 [pool_workqueue_release]
+root         4  0.0  0.0      0     0 ?        I<   13:42   0:00 [kworker/R-rcu_gp]
+root         5  0.0  0.0      0     0 ?        I<   13:42   0:00 [kworker/R-sync_wq]
+
+lab$ ps -eo pid,user,%cpu,%mem,comm --sort=-%mem | head -n 6   # custom columns, sorted by memory
+  PID USER     %CPU %MEM COMMAND
+  224 root      2.3  2.5 claude
+  109 root      0.0  0.4 environment-man
+   97 root      0.0  0.3 rclone-filestor
+    1 root      0.1  0.0 process_api
+ 1456 root      0.0  0.0 ps
+
+lab$ top -b -n 1 | head -n 12   # -b = batch mode so top prints once and exits
+top - 13:45:02 up 2 min,  0 user,  load average: 0.00, 0.00, 0.00
+Tasks:  73 total,   1 running,  71 sleeping,   0 stopped,   1 zombie
+%Cpu(s):  0.0 us,  4.8 sy,  0.0 ni, 95.2 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st 
+MiB Mem :   8023.7 total,   7588.4 free,    385.6 used,    263.5 buff/cache     
+MiB Swap:      0.0 total,      0.0 free,      0.0 used.   7638.1 avail Mem 
+
+  PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+    1 root      20   0   42100   6276   5640 S   0.0   0.1   0:00.30 process_a+
+    2 root      20   0       0      0      0 S   0.0   0.0   0:00.00 kthreadd
+    3 root      20   0       0      0      0 S   0.0   0.0   0:00.00 pool_work+
+    4 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R+
+    5 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker/R+
+
+lab$ sleep 300 & echo "started PID $!"; pgrep -a sleep; kill $! && echo "sent SIGTERM to $!"; sleep 0.2; pgrep -a sleep || echo 'no sleep processes left'
+started PID 1462
+1462 sleep 300
+sent SIGTERM to 1462
+no sleep processes left
+

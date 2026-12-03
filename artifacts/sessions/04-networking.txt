@@ -1,0 +1,36 @@
+lab$ command -v ip ss netstat ping || echo 'ip/ss/netstat/ping not installed in this minimal image'
+ip/ss/netstat/ping not installed in this minimal image
+
+lab$ hostname && hostname -I
+vm
+192.0.2.2 
+
+lab$ awk '{printf "%-6s %-10s %-10s %s\n", $1, $2, $3, $4}' /proc/net/route   # routing table (what 'ip route' reads)
+Iface  Destination Gateway    Flags
+eth0   00000000   010200C0   0003
+eth0   000200C0   00000000   0001
+
+lab$ awk 'NR>1 {printf "%s gateway: %d.%d.%d.%d\n", $1, "0x" substr($3,7,2), "0x" substr($3,5,2), "0x" substr($3,3,2), "0x" substr($3,1,2); exit}' /proc/net/route
+eth0 gateway: 192.0.2.1
+
+lab$ cat /etc/resolv.conf | grep -v '^#'
+nameserver 8.8.8.8
+nameserver 8.8.4.4
+options timeout:2 attempts:3
+
+lab$ getent hosts localhost
+127.0.0.1       localhost
+
+lab$ awk 'NR>1 && $4=="0A" {split($2,a,":"); printf "LISTEN tcp port %d\n", "0x" a[2]}' /proc/net/tcp | sort -u   # what 'ss -tln' shows
+LISTEN tcp port 2024
+LISTEN tcp port 28471
+LISTEN tcp port 45803
+LISTEN tcp port 46763
+
+lab$ curl -sS -o /dev/null -w 'HTTP %{http_code} in %{time_total}s\n' https://api.github.com   # app-level connectivity test (ping substitute)
+HTTP 200 in 0.230714s
+
+lab$ curl -sS -o /dev/null https://pypi.org; echo "exit code: $?"   # exit 6 = DNS failure: host blocked by the sandbox
+curl: (6) Could not resolve host: pypi.org
+exit code: 6
+

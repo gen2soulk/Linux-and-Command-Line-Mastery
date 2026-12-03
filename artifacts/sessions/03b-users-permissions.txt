@@ -1,0 +1,36 @@
+lab$ id && whoami
+uid=0(root) gid=0(root) groups=0(root)
+root
+
+lab$ groupadd -f devops && useradd -m -s /bin/bash -G devops learner 2>/dev/null; id learner
+uid=30033(learner) gid=30033(learner) groups=30033(learner),30002(devops)
+
+lab$ getent group devops
+devops:x:30002:learner
+
+lab$ echo 'db_password=changeme' > secret.conf && ls -l secret.conf
+-rw-r--r-- 1 root root 21 Dec  3 13:45 secret.conf
+
+lab$ chmod 600 secret.conf && ls -l secret.conf   # owner read/write only
+-rw------- 1 root root 21 Dec  3 13:45 secret.conf
+
+lab$ chown learner:devops secret.conf && ls -l secret.conf
+-rw------- 1 learner devops 21 Dec  3 13:45 secret.conf
+
+lab$ touch deploy.sh && chmod u+x,g+rx,o-rwx deploy.sh && ls -l deploy.sh   # symbolic mode
+-rwxr-x--- 1 root root 0 Dec  3 13:45 deploy.sh
+
+lab$ stat -c '%A %a %U:%G %n' secret.conf deploy.sh
+-rw------- 600 learner:devops secret.conf
+-rwxr-x--- 750 root:root deploy.sh
+
+lab$ sudo -u learner cat secret.conf && echo 'learner can read (owner)'
+db_password=changeme
+learner can read (owner)
+
+lab$ sudo -u nobody cat secret.conf   # expected to fail: 'others' have no access
+cat: secret.conf: Permission denied
+
+lab$ chmod 755 /tmp/cli-lab && sudo -u learner whoami
+learner
+

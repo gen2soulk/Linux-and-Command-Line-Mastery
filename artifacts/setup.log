@@ -1,0 +1,21 @@
+=== Setup run started 2026-12-03 13:45:02 by root ===
+[13:45:02] [INFO] Project directory: /tmp/cli-lab/projects/webapp
+[13:45:02] [OK] created src/
+[13:45:02] [OK] created docs/
+[13:45:02] [OK] created tests/
+[13:45:02] [OK] created logs/
+[13:45:02] [OK] created config/
+[13:45:02] [OK] created backups/
+[13:45:02] [OK] created README.md
+[13:45:02] [OK] set permissions 750 on config/
+[13:45:02] [INFO] Done: 6 created, 0 skipped. Log: /tmp/cli-lab/projects/webapp/logs/setup.log
+=== Setup run started 2026-12-03 13:45:02 by root ===
+[13:45:02] [INFO] Project directory: /tmp/cli-lab/projects/webapp
+[13:45:02] [SKIP] src/ already exists
+[13:45:02] [SKIP] docs/ already exists
+[13:45:02] [SKIP] tests/ already exists
+[13:45:02] [SKIP] logs/ already exists
+[13:45:02] [SKIP] config/ already exists
+[13:45:02] [SKIP] backups/ already exists
+[13:45:02] [OK] set permissions 750 on config/
+[13:45:02] [INFO] Done: 0 created, 6 skipped. Log: /tmp/cli-lab/projects/webapp/logs/setup.log
