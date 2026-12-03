@@ -99,8 +99,6 @@ Screenshots are named `<task>-<page>.png` (for example `04-networking-1.png`), o
 
 **Real systems differ.** I first built the scripts in a minimal container with no `ip`, `ss` or `ping`, so I decoded `/proc/net/route` and `/proc/net/tcp` by hand. On preptest, the same awk one-liner printed `0.0.0.0` because that server's awk doesn't convert hex strings. A portable hex function fixed it. Knowing where tools get their data, and checking `awk --version`, matters more than memorising flags.
 
-**Reading a server from the inside.** The process list (`wdavdaemon`, `ExtHandler`) and routes to `168.63.129.16` / `169.254.169.254` show preptest is an Azure VM with Microsoft Defender running. Monitoring commands tell you what a machine *is*, not just how busy it is.
-
 **Scripts should be safe and repeatable.** `set -euo pipefail`, input validation with distinct exit codes, and a "skip if already done" check mean `setup_workspace.sh` can run twice without harm. Testing that second run caught a real bug: `logs/` was reported as newly created on every run. It's described in the notes.
 
 **Watch out for self-matching.** `pkill -f 'sleep 300'` killed the shell running it, because the shell's own command line contained that text. Using `kill $!` (the PID of the last background job) is precise and avoids this.
