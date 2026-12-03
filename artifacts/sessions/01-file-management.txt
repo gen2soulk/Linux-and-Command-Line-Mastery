@@ -1,8 +1,8 @@
 lab$ touch notes.txt report.txt todo.txt && ls -l
 total 0
--rw-r--r-- 1 root root 0 Dec  3 14:13 notes.txt
--rw-r--r-- 1 root root 0 Dec  3 14:13 report.txt
--rw-r--r-- 1 root root 0 Dec  3 14:13 todo.txt
+-rw-r--r-- 1 root root 0 Dec  3 14:23 notes.txt
+-rw-r--r-- 1 root root 0 Dec  3 14:23 report.txt
+-rw-r--r-- 1 root root 0 Dec  3 14:23 todo.txt
 
 lab$ echo 'Linux is the universal interface for cloud systems.' > notes.txt && cat notes.txt
 Linux is the universal interface for cloud systems.

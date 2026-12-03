@@ -38,7 +38,7 @@ lab$ awk '{print $9}' access.log | sort | uniq -c | sort -rn             # reque
      13 301
 
 lab$ ps aux | awk 'NR>1 {sum+=$6} END {printf "total RSS: %.1f MB\n", sum/1024}'
-total RSS: 762.3 MB
+total RSS: 763.3 MB
 
 lab$ cat /etc/passwd | cut -d: -f1,7 | grep bash | sort
 kolaleye:/bin/bash

@@ -1,8 +1,8 @@
 lab$ ls -l setup_workspace.sh
--rw-r--r-- 1 root root 3166 Dec  3 14:13 setup_workspace.sh
+-rw-r--r-- 1 root root 3166 Dec  3 14:23 setup_workspace.sh
 
 lab$ chmod +x *.sh && ls -l setup_workspace.sh
--rwxr-xr-x 1 root root 3166 Dec  3 14:13 setup_workspace.sh
+-rwxr-xr-x 1 root root 3166 Dec  3 14:23 setup_workspace.sh
 
 lab$ ./setup_workspace.sh; echo "exit code: $?"
 Error: no project name given.
@@ -15,27 +15,27 @@ Error: 'bad name!' contains invalid characters.
 exit code: 2
 
 lab$ ./setup_workspace.sh webapp /tmp/cli-lab/projects
-[14:13:27] [INFO] Project directory: /tmp/cli-lab/projects/webapp
-[14:13:27] [OK] created src/
-[14:13:27] [OK] created docs/
-[14:13:27] [OK] created tests/
-[14:13:27] [OK] created logs/
-[14:13:28] [OK] created config/
-[14:13:28] [OK] created backups/
-[14:13:28] [OK] created README.md
-[14:13:28] [OK] set permissions 750 on config/
-[14:13:28] [INFO] Done: 6 created, 0 skipped. Log: /tmp/cli-lab/projects/webapp/logs/setup.log
+[14:23:45] [INFO] Project directory: /tmp/cli-lab/projects/webapp
+[14:23:45] [OK] created src/
+[14:23:45] [OK] created docs/
+[14:23:45] [OK] created tests/
+[14:23:45] [OK] created logs/
+[14:23:45] [OK] created config/
+[14:23:45] [OK] created backups/
+[14:23:45] [OK] created README.md
+[14:23:45] [OK] set permissions 750 on config/
+[14:23:45] [INFO] Done: 6 created, 0 skipped. Log: /tmp/cli-lab/projects/webapp/logs/setup.log
 
 lab$ ./setup_workspace.sh webapp /tmp/cli-lab/projects   # second run: existing folders are skipped
-[14:13:28] [INFO] Project directory: /tmp/cli-lab/projects/webapp
-[14:13:28] [SKIP] src/ already exists
-[14:13:28] [SKIP] docs/ already exists
-[14:13:28] [SKIP] tests/ already exists
-[14:13:28] [SKIP] logs/ already exists
-[14:13:28] [SKIP] config/ already exists
-[14:13:28] [SKIP] backups/ already exists
-[14:13:28] [OK] set permissions 750 on config/
-[14:13:28] [INFO] Done: 0 created, 6 skipped. Log: /tmp/cli-lab/projects/webapp/logs/setup.log
+[14:23:45] [INFO] Project directory: /tmp/cli-lab/projects/webapp
+[14:23:45] [SKIP] src/ already exists
+[14:23:45] [SKIP] docs/ already exists
+[14:23:45] [SKIP] tests/ already exists
+[14:23:45] [SKIP] logs/ already exists
+[14:23:45] [SKIP] config/ already exists
+[14:23:45] [SKIP] backups/ already exists
+[14:23:45] [OK] set permissions 750 on config/
+[14:23:45] [INFO] Done: 0 created, 6 skipped. Log: /tmp/cli-lab/projects/webapp/logs/setup.log
 
 lab$ find projects/webapp -maxdepth 1 | sort && ls -ld projects/webapp/config
 projects/webapp
@@ -46,30 +46,30 @@ projects/webapp/docs
 projects/webapp/logs
 projects/webapp/src
 projects/webapp/tests
-drwxr-x--- 2 root root 60 Dec  3 14:13 projects/webapp/config
+drwxr-x--- 2 root root 60 Dec  3 14:23 projects/webapp/config
 
 lab$ cat projects/webapp/logs/setup.log
-=== Setup run started 2026-12-03 14:13:27 by root ===
-[14:13:27] [INFO] Project directory: /tmp/cli-lab/projects/webapp
-[14:13:27] [OK] created src/
-[14:13:27] [OK] created docs/
-[14:13:27] [OK] created tests/
-[14:13:27] [OK] created logs/
-[14:13:28] [OK] created config/
-[14:13:28] [OK] created backups/
-[14:13:28] [OK] created README.md
-[14:13:28] [OK] set permissions 750 on config/
-[14:13:28] [INFO] Done: 6 created, 0 skipped. Log: /tmp/cli-lab/projects/webapp/logs/setup.log
-=== Setup run started 2026-12-03 14:13:28 by root ===
-[14:13:28] [INFO] Project directory: /tmp/cli-lab/projects/webapp
-[14:13:28] [SKIP] src/ already exists
-[14:13:28] [SKIP] docs/ already exists
-[14:13:28] [SKIP] tests/ already exists
-[14:13:28] [SKIP] logs/ already exists
-[14:13:28] [SKIP] config/ already exists
-[14:13:28] [SKIP] backups/ already exists
-[14:13:28] [OK] set permissions 750 on config/
-[14:13:28] [INFO] Done: 0 created, 6 skipped. Log: /tmp/cli-lab/projects/webapp/logs/setup.log
+=== Setup run started 2026-12-03 14:23:45 by root ===
+[14:23:45] [INFO] Project directory: /tmp/cli-lab/projects/webapp
+[14:23:45] [OK] created src/
+[14:23:45] [OK] created docs/
+[14:23:45] [OK] created tests/
+[14:23:45] [OK] created logs/
+[14:23:45] [OK] created config/
+[14:23:45] [OK] created backups/
+[14:23:45] [OK] created README.md
+[14:23:45] [OK] set permissions 750 on config/
+[14:23:45] [INFO] Done: 6 created, 0 skipped. Log: /tmp/cli-lab/projects/webapp/logs/setup.log
+=== Setup run started 2026-12-03 14:23:45 by root ===
+[14:23:45] [INFO] Project directory: /tmp/cli-lab/projects/webapp
+[14:23:45] [SKIP] src/ already exists
+[14:23:45] [SKIP] docs/ already exists
+[14:23:45] [SKIP] tests/ already exists
+[14:23:45] [SKIP] logs/ already exists
+[14:23:45] [SKIP] config/ already exists
+[14:23:45] [SKIP] backups/ already exists
+[14:23:45] [OK] set permissions 750 on config/
+[14:23:45] [INFO] Done: 0 created, 6 skipped. Log: /tmp/cli-lab/projects/webapp/logs/setup.log
 
 lab$ ./log_analyzer.sh access.log
 File: access.log  (200 requests)
