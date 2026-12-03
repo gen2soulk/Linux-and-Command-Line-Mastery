@@ -42,5 +42,5 @@ lrwxrwxrwx  1 root      root              39 Sep  4 04:13 README -> ../../usr/sh
 -rw-r-----  1 root      adm                0 Oct  9 14:19 apport.log
 
 lab$ ls -ld /tmp   # note the 't' sticky bit: anyone can write, only owners can delete
-drwxrwxrwt 13 root root 280 Dec  3 14:03 /tmp
+drwxrwxrwt 13 root root 280 Dec  3 14:13 /tmp
 

@@ -1,9 +1,9 @@
 lab$ uptime
- 14:03:05 up 8 days,  3:56,  2 users,  load average: 0.16, 0.14, 0.10
+ 14:13:26 up 8 days,  4:06,  2 users,  load average: 0.17, 0.14, 0.10
 
 lab$ free -m
                total        used        free      shared  buff/cache   available
-Mem:            7881         801        6100           4        1256        7080
+Mem:            7881         805        6092           4        1260        7075
 Swap:              0           0           0
 
 lab$ df -hT -x tmpfs -x devtmpfs -x fuse.rclone   # -T shows type, -x hides virtual/network mounts
@@ -31,22 +31,22 @@ lab$ ps -eo pid,user,%cpu,%mem,comm --sort=-%mem | head -n 6   # custom columns,
  144242 root      0.0  0.4 Daemon
 
 lab$ top -b -n 1 | head -n 12   # -b = batch mode so top prints once and exits
-top - 14:03:06 up 8 days,  3:56,  2 users,  load average: 0.16, 0.14, 0.10
-Tasks: 138 total,   1 running, 137 sleeping,   0 stopped,   0 zombie
-%Cpu(s): 15.0 us,  0.0 sy,  0.0 ni, 85.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st 
-MiB Mem :   7881.6 total,   6099.8 free,    801.9 used,   1256.7 buff/cache     
-MiB Swap:      0.0 total,      0.0 free,      0.0 used.   7079.7 avail Mem 
+top - 14:13:26 up 8 days,  4:06,  2 users,  load average: 0.17, 0.14, 0.10
+Tasks: 137 total,   1 running, 136 sleeping,   0 stopped,   0 zombie
+%Cpu(s): 14.3 us,  4.8 sy,  0.0 ni, 81.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st 
+MiB Mem :   7881.6 total,   6091.6 free,    806.8 used,   1260.1 buff/cache     
+MiB Swap:      0.0 total,      0.0 free,      0.0 used.   7074.8 avail Mem 
 
     PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
- 117851 root      20   0  907212 104184  64928 S  20.0   1.3   4:17.64 wdavdae+
- 150371 root      20   0   11216   5768   3716 R  10.0   0.1   0:00.01 top
-      1 root      20   0   25368  16460  11556 S   0.0   0.2   0:38.05 systemd
+ 117851 root      20   0  907212 104148  64928 S  27.3   1.3   4:19.82 wdavdae+
+      1 root      20   0   25368  16460  11556 S   0.0   0.2   0:38.10 systemd
       2 root      20   0       0      0      0 S   0.0   0.0   0:00.40 kthreadd
       3 root      20   0       0      0      0 S   0.0   0.0   0:00.00 pool_wo+
+      4 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 kworker+
 
 lab$ sleep 300 & echo "started PID $!"; pgrep -a sleep; kill $! && echo "sent SIGTERM to $!"; sleep 0.2; pgrep -a sleep || echo 'no sleep processes left'
-started PID 150374
-150374 sleep 300
-sent SIGTERM to 150374
+started PID 150953
+150953 sleep 300
+sent SIGTERM to 150953
 no sleep processes left
 

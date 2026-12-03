@@ -1,21 +1,21 @@
-=== Setup run started 2026-12-03 14:03:07 by root ===
-[14:03:07] [INFO] Project directory: /tmp/cli-lab/projects/webapp
-[14:03:07] [OK] created src/
-[14:03:07] [OK] created docs/
-[14:03:07] [OK] created tests/
-[14:03:07] [OK] created logs/
-[14:03:07] [OK] created config/
-[14:03:07] [OK] created backups/
-[14:03:07] [OK] created README.md
-[14:03:07] [OK] set permissions 750 on config/
-[14:03:07] [INFO] Done: 6 created, 0 skipped. Log: /tmp/cli-lab/projects/webapp/logs/setup.log
-=== Setup run started 2026-12-03 14:03:07 by root ===
-[14:03:07] [INFO] Project directory: /tmp/cli-lab/projects/webapp
-[14:03:07] [SKIP] src/ already exists
-[14:03:07] [SKIP] docs/ already exists
-[14:03:07] [SKIP] tests/ already exists
-[14:03:07] [SKIP] logs/ already exists
-[14:03:07] [SKIP] config/ already exists
-[14:03:07] [SKIP] backups/ already exists
-[14:03:07] [OK] set permissions 750 on config/
-[14:03:07] [INFO] Done: 0 created, 6 skipped. Log: /tmp/cli-lab/projects/webapp/logs/setup.log
+=== Setup run started 2026-12-03 14:13:27 by root ===
+[14:13:27] [INFO] Project directory: /tmp/cli-lab/projects/webapp
+[14:13:27] [OK] created src/
+[14:13:27] [OK] created docs/
+[14:13:27] [OK] created tests/
+[14:13:27] [OK] created logs/
+[14:13:28] [OK] created config/
+[14:13:28] [OK] created backups/
+[14:13:28] [OK] created README.md
+[14:13:28] [OK] set permissions 750 on config/
+[14:13:28] [INFO] Done: 6 created, 0 skipped. Log: /tmp/cli-lab/projects/webapp/logs/setup.log
+=== Setup run started 2026-12-03 14:13:28 by root ===
+[14:13:28] [INFO] Project directory: /tmp/cli-lab/projects/webapp
+[14:13:28] [SKIP] src/ already exists
+[14:13:28] [SKIP] docs/ already exists
+[14:13:28] [SKIP] tests/ already exists
+[14:13:28] [SKIP] logs/ already exists
+[14:13:28] [SKIP] config/ already exists
+[14:13:28] [SKIP] backups/ already exists
+[14:13:28] [OK] set permissions 750 on config/
+[14:13:28] [INFO] Done: 0 created, 6 skipped. Log: /tmp/cli-lab/projects/webapp/logs/setup.log

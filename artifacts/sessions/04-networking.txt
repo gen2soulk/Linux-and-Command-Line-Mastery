@@ -32,7 +32,7 @@ lab$ awk 'NR>1 && $4=="0A" {split($2,a,":"); printf "LISTEN tcp port %d\n", "0x"
 LISTEN tcp port 0
 
 lab$ curl -sS -o /dev/null -w 'HTTP %{http_code} in %{time_total}s\n' https://api.github.com   # app-level connectivity test (ping substitute)
-HTTP 200 in 0.051104s
+HTTP 200 in 0.060719s
 
 lab$ curl -sS -o /dev/null https://pypi.org; echo "exit code: $?"   # exit 6 = DNS failure: host blocked by the sandbox
 exit code: 0

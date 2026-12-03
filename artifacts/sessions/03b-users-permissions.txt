@@ -9,16 +9,16 @@ lab$ getent group devops
 devops:x:1002:learner
 
 lab$ echo 'db_password=changeme' > secret.conf && ls -l secret.conf
--rw-r--r-- 1 root root 21 Dec  3 14:03 secret.conf
+-rw-r--r-- 1 root root 21 Dec  3 14:13 secret.conf
 
 lab$ chmod 600 secret.conf && ls -l secret.conf   # owner read/write only
--rw------- 1 root root 21 Dec  3 14:03 secret.conf
+-rw------- 1 root root 21 Dec  3 14:13 secret.conf
 
 lab$ chown learner:devops secret.conf && ls -l secret.conf
--rw------- 1 learner devops 21 Dec  3 14:03 secret.conf
+-rw------- 1 learner devops 21 Dec  3 14:13 secret.conf
 
 lab$ touch deploy.sh && chmod u+x,g+rx,o-rwx deploy.sh && ls -l deploy.sh   # symbolic mode
--rwxr-x--- 1 root root 0 Dec  3 14:03 deploy.sh
+-rwxr-x--- 1 root root 0 Dec  3 14:13 deploy.sh
 
 lab$ stat -c '%A %a %U:%G %n' secret.conf deploy.sh
 -rw------- 600 learner:devops secret.conf
